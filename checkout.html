@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Smart Shopping</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Smart Shopping</h1>
+  <a href="index.html" style="color:white">Back to Store</a>
+</header>
+
+<section id="profile">
+  <h2>Place Your Order</h2>
+
+  <form id="checkout-form">
+    <input id="customer-name" placeholder="Full Name" required>
+    <input id="customer-phone" type="tel" placeholder="Phone Number" required>
+    <textarea id="customer-address" placeholder="Complete Address" required></textarea>
+
+    <button type="submit">Confirm Order</button>
+  </form>
+
+  <p id="order-message"></p>
+</section>
+
+<script src="checkout.js"></script>
+</body>
+</html>
