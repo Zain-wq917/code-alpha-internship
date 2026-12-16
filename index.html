@@ -2,59 +2,467 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Shopping Store</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Alpha | Smart Shopping Store</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
+header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #ddd}
+.top{background:#182b49;color:white;padding:9px 5%;font-size:13px;display:flex;justify-content:space-between}
+.nav{padding:16px 5%;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:bold;color:#f57224}
+.logo span{color:#182b49}
+.search{flex:1;display:flex;min-width:200px}
+.search input{width:100%;padding:13px;border:1px solid #ddd;border-radius:5px 0 0 5px;outline:none}
+.search button{background:#f57224;color:white;border:0;padding:0 22px;border-radius:0 5px 5px 0;cursor:pointer}
+.nav button{border:0;background:none;cursor:pointer;font-size:15px}
+.hero{margin:22px auto;width:90%;padding:45px 7%;background:linear-gradient(120deg,#182b49,#345b85);color:white;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero h1{font-size:36px;margin-bottom:12px}
+.hero p{line-height:1.7;color:#e4eaf3}
+.hero button{margin-top:18px;background:#f57224;color:white;border:0;padding:13px 25px;border-radius:5px;cursor:pointer;font-weight:bold}
+.hero-icon{font-size:90px}
+.section{width:90%;margin:30px auto}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.section-title h2{font-size:23px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}
+.category{background:white;border-radius:9px;padding:18px 8px;text-align:center;cursor:pointer;border:1px solid #eee}
+.category:hover,.category.active{border:1px solid #f57224;color:#f57224}
+.category .emoji{font-size:30px;margin-bottom:9px}
+.category p{font-size:14px}
+.products{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.card{background:white;border-radius:9px;overflow:hidden;box-shadow:0 2px 7px #0000000c;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 5px 15px #0002}
+.card img{width:100%;height:175px;object-fit:contain;background:#fff;padding:10px}
+.card-info{padding:13px}
+.card h3{font-size:14px;height:34px;overflow:hidden;line-height:1.3}
+.price{color:#f57224;font-size:19px;font-weight:bold;margin:10px 0}
+.old{color:#999;text-decoration:line-through;font-size:12px;margin-left:5px}
+.card small{color:#888}
+.actions{display:flex;gap:6px;margin-top:12px}
+.actions button{flex:1;padding:9px 4px;border:0;border-radius:4px;cursor:pointer;font-size:12px}
+.detail-btn{background:#eee}
+.add-btn{background:#f57224;color:white}
+.page{display:none;width:90%;margin:30px auto;min-height:350px}
+.page.active{display:block}
+.panel{background:white;padding:25px;border-radius:10px}
+.panel h2{margin-bottom:20px}
+.cart-row{display:flex;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid #eee}
+.cart-row img{width:75px;height:75px;object-fit:contain}
+.cart-row .info{flex:1}
+.cart-row button{padding:7px 11px;border:0;border-radius:4px;cursor:pointer}
+.primary{background:#f57224;color:white;padding:12px 20px;border:0;border-radius:5px;cursor:pointer}
+.secondary{background:#eee;padding:10px 16px;border:0;border-radius:5px;cursor:pointer}
+input,select,textarea{font-family:inherit}
+.form{max-width:500px;margin:auto}
+.form input,.form textarea{display:block;width:100%;padding:13px;margin:12px 0;border:1px solid #ddd;border-radius:5px}
+.form button{width:100%;margin-top:10px}
+.total{font-size:21px;color:#f57224;font-weight:bold;margin:20px 0}
+.empty{text-align:center;padding:45px;color:#888}
+footer{background:#182b49;color:white;padding:35px 5%;margin-top:50px}
+footer p{color:#ccd5e2;margin-top:10px;line-height:1.7}
+footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.notice{padding:12px;background:#e8f8ed;color:#18753a;margin:12px 0;border-radius:5px;display:none}
+@media(max-width:1000px){.products{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.products{grid-template-columns:repeat(2,1fr);gap:9px}.card img{height:135px}.hero{padding:30px 7%}.hero h1{font-size:26px}.hero-icon{font-size:48px}.nav{gap:12px}.categories{grid-template-columns:repeat(3,1fr)}.top{font-size:11px}.section,.page{width:94%}}
+</style>
 </head>
+
 <body>
 
 <header>
-  <h1>Smart Shopping</h1>
-  <input type="text" id="search" placeholder="Search products...">
-  <button onclick="showCart()">Cart 🛒 <span id="cart-count">0</span></button>
+ <div class="top">
+  <span>Welcome to Code Alpha Smart Shopping</span>
+  <span>Online Shopping | Great Deals</span>
+ </div>
+ <div class="nav">
+  <div class="logo">Smart<span>Shopping</span></div>
+  <div class="search">
+   <input id="searchInput" placeholder="Search products..." oninput="renderProducts()">
+   <button onclick="renderProducts()">Search</button>
+  </div>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('cart')">🛒 Cart (<span id="cartCount">0</span>)</button>
+  <button onclick="showPage('login')">👤 Account</button>
+ </div>
 </header>
 
-<nav>
-  <a href="#home">Home</a>
-  <a href="#products">Products</a>
-  <a href="#profile">My Profile</a>
-</nav>
+<main id="homePage" class="page active">
 
-<section id="home" class="hero">
-  <h2>Welcome to Smart Shopping</h2>
-  <p>Everything you need in one place!</p>
-  <a href="#products">Shop Now</a>
-</section>
-
-<section id="products">
-  <h2>Our Products</h2>
-  <div id="product-list" class="products"></div>
-</section>
-
-<section id="profile">
-  <h2>My Account</h2>
-  <input type="email" id="email" placeholder="Your Email">
-  <input type="password" id="password" placeholder="Password">
-  <button onclick="login()">Login</button>
-  <button onclick="register()">Register</button>
-  <p id="account-message"></p>
-</section>
-
-<div id="cart-modal" class="modal">
-  <div class="modal-content">
-    <button onclick="closeCart()">Close ✖</button>
-    <h2>Shopping Cart</h2>
-    <div id="cart-items"></div>
-    <h3 id="total">Total: Rs. 0</h3>
-    <button onclick="checkout()">Place Order</button>
+ <section class="hero">
+  <div>
+   <h1>Smart Shopping Store</h1>
+   <p>Discover amazing products at great prices.<br>
+   Shop shoes, clothes, bags, watches and more.</p>
+   <button onclick="document.getElementById('productSection').scrollIntoView({behavior:'smooth'})">Shop Now</button>
   </div>
-</div>
+  <div class="hero-icon">🛍️</div>
+ </section>
+
+ <section class="section">
+  <div class="section-title"><h2>Shop By Category</h2></div>
+  <div class="categories" id="categories"></div>
+ </section>
+
+ <section class="section" id="productSection">
+  <div class="section-title">
+   <h2 id="productHeading">All Products</h2>
+   <span>50 Products</span>
+  </div>
+  <div class="products" id="products"></div>
+ </section>
+</main>
+
+<section class="page" id="detailsPage">
+ <div class="panel" id="detailsContent"></div>
+</section>
+
+<section class="page" id="cartPage">
+ <div class="panel">
+  <h2>🛒 Shopping Cart</h2>
+  <div id="cartItems"></div>
+  <div class="total" id="cartTotal"></div>
+  <button class="primary" onclick="showPage('checkout')">Proceed to Checkout</button>
+  <button class="secondary" onclick="showPage('home')">Continue Shopping</button>
+ </div>
+</section>
+
+<section class="page" id="checkoutPage">
+ <div class="panel form">
+  <h2>Checkout</h2>
+  <div id="checkoutNotice" class="notice"></div>
+  <form onsubmit="placeOrder(event)">
+   <input id="customerName" placeholder="Full Name" required>
+   <input id="customerPhone" placeholder="Phone Number" required>
+   <textarea id="customerAddress" placeholder="Complete Delivery Address" required></textarea>
+   <div class="total" id="checkoutTotal"></div>
+   <button class="primary">Place Order</button>
+  </form>
+ </div>
+</section>
+
+<section class="page" id="loginPage">
+ <div class="panel form">
+  <h2 id="authHeading">Login / Register</h2>
+  <div id="authNotice" class="notice"></div>
+  <form onsubmit="authenticate(event)">
+   <input id="authName" placeholder="Your Name" style="display:none">
+   <input id="authEmail" type="email" placeholder="Email Address" required>
+   <input id="authPassword" type="password" placeholder="Password" required>
+   <button class="primary" id="authButton">Login</button>
+  </form>
+  <p style="margin-top:18px;text-align:center">
+   <span id="authSwitchText">New customer?</span>
+   <button class="secondary" onclick="toggleAuth()" id="authSwitch">Create Account</button>
+  </p>
+ </div>
+</section>
+
+<section class="page" id="profilePage">
+ <div class="panel">
+  <h2>My Profile</h2>
+  <div id="profileContent"></div>
+  <button class="primary" onclick="showPage('orders')">My Orders</button>
+  <button class="secondary" onclick="logout()">Logout</button>
+ </div>
+</section>
+
+<section class="page" id="ordersPage">
+ <div class="panel">
+  <h2>My Orders</h2>
+  <div id="ordersContent"></div>
+ </div>
+</section>
 
 <footer>
-  <p>© 2026 Smart Shopping Store</p>
+ <div class="foot">
+  <div>
+   <h2>Code Alpha | Smart Shopping</h2>
+   <p>Your online shopping destination.<br>Quality products and convenient shopping.</p>
+  </div>
+  <div>
+   <h3>Customer Services</h3>
+   <p>Products<br>Shopping Cart<br>My Orders<br>Contact</p>
+  </div>
+ </div>
+ <p style="text-align:center;margin-top:25px">© 2026 Code Alpha Smart Shopping Store. All Rights Reserved.</p>
 </footer>
 
-<script src="script.js"></script>
+<script>
+// PRODUCT IMAGE COLLECTION: Product-only images
+const images = {
+ Shoes:[
+ "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",
+ "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500",
+ "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500",
+ "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=500",
+ "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=500"
+ ],
+ Clothes:[
+ "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500",
+ "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=500",
+ "https://images.unsplash.com/photo-1627225924765-552d49cf47ad?w=500",
+ "https://images.unsplash.com/photo-1603252110481-7ba873bf42ab?w=500",
+ "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500"
+ ],
+ Bags:[
+ "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",
+ "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500",
+ "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500",
+ "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500",
+ "https://images.unsplash.com/photo-1564422170194-896b89110ef8?w=500"
+ ],
+ Watches:[
+ "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
+ "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500",
+ "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=500",
+ "https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=500",
+ "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500"
+ ],
+ Jewelry:[
+ "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=500",
+ "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=500",
+ "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500",
+ "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500",
+ "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500"
+ ],
+ Home:[
+ "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500",
+ "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500",
+ "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=500",
+ "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500",
+ "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500"
+ ]
+};
+
+const categories = [
+ {name:"All",icon:"🛍️"},
+ {name:"Shoes",icon:"👟"},
+ {name:"Clothes",icon:"👕"},
+ {name:"Bags",icon:"👜"},
+ {name:"Watches",icon:"⌚"},
+ {name:"Jewelry",icon:"💍"},
+ {name:"Home",icon:"🏠"}
+];
+
+const productNames = {
+ Shoes:["Sport Sneakers","Classic Running Shoes","Casual White Shoes","Everyday Trainers","Comfort Sports Shoes","Street Style Sneakers","Black Walking Shoes","Lightweight Trainers","Classic Canvas Shoes","Premium Casual Shoes"],
+ Clothes:["Cotton T-Shirt","Classic Shirt","Casual Hoodie","Summer Top","Denim Jacket","Formal Shirt","Cotton Sweatshirt","Winter Sweater","Casual Trousers","Classic Polo Shirt"],
+ Bags:["Travel Backpack","Classic Handbag","Everyday Shoulder Bag","Mini Crossbody Bag","Laptop Backpack","Shopping Tote Bag","Classic Purse","Travel Duffle Bag","Fashion Handbag","Casual Backpack"],
+ Watches:["Classic Wrist Watch","Silver Dial Watch","Modern Black Watch","Minimalist Watch","Sports Watch","Elegant Metal Watch","Classic Leather Watch","Digital Wrist Watch","Premium Dial Watch","Everyday Watch"],
+ Jewelry:["Classic Necklace","Elegant Bracelet","Fashion Earrings","Silver Pendant","Pearl Necklace","Classic Ring","Gold Tone Bracelet","Simple Pendant","Fashion Ring","Elegant Jewelry Set"],
+ Home:["Modern Sofa","Decorative Cushion","Table Lamp","Home Storage Basket","Wall Decor","Coffee Table","Decorative Vase","Bedside Organizer","Kitchen Storage Set","Home Accent"]
+};
+
+let products=[];
+let id=1;
+Object.keys(productNames).forEach(category=>{
+ productNames[category].forEach((name,index)=>{
+  products.push({
+   id:id++,
+   name:name,
+   category:category,
+   price:Math.floor(700+Math.random()*5300),
+   oldPrice:Math.floor(6500+Math.random()*2500),
+   image:images[category][index%5],
+   description:name+" - A quality product from our Smart Shopping collection."
+  });
+ });
+});
+
+let cart=JSON.parse(localStorage.getItem("smartCart")||"[]");
+let orders=JSON.parse(localStorage.getItem("smartOrders")||"[]");
+let currentUser=JSON.parse(localStorage.getItem("smartUser")||"null");
+let selectedCategory="All";
+let registerMode=false;
+
+function saveData(){
+ localStorage.setItem("smartCart",JSON.stringify(cart));
+ localStorage.setItem("smartOrders",JSON.stringify(orders));
+}
+
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(name+"Page");
+ if(page)page.classList.add("active");
+ if(name==="cart")renderCart();
+ if(name==="checkout")updateCheckout();
+ if(name==="profile")renderProfile();
+ if(name==="orders")renderOrders();
+ window.scrollTo(0,0);
+}
+
+function renderCategories(){
+ document.getElementById("categories").innerHTML=categories.map(c=>`
+ <div class="category ${selectedCategory===c.name?'active':''}" onclick="selectCategory('${c.name}')">
+ <div class="emoji">${c.icon}</div><p>${c.name}</p>
+ </div>`).join("");
+}
+
+function selectCategory(name){
+ selectedCategory=name;
+ renderCategories();
+ renderProducts();
+ document.getElementById("productSection").scrollIntoView({behavior:"smooth"});
+}
+
+function renderProducts(){
+ const query=document.getElementById("searchInput").value.toLowerCase();
+ const list=products.filter(p=>
+ (selectedCategory==="All"||p.category===selectedCategory)&&
+ (p.name.toLowerCase().includes(query)||p.category.toLowerCase().includes(query))
+ );
+ document.getElementById("productHeading").textContent=selectedCategory==="All"?"All Products":selectedCategory;
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`
+ <div class="card">
+ <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/400x300?text=Product'">
+ <div class="card-info">
+ <h3>${p.name}</h3>
+ <div class="price">Rs. ${p.price.toLocaleString()} <span class="old">Rs. ${p.oldPrice.toLocaleString()}</span></div>
+ <small>⭐ 4.5 | ${p.category}</small>
+ <div class="actions">
+ <button class="detail-btn" onclick="showDetails(${p.id})">Details</button>
+ <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+ </div>
+ </div>
+ </div>`).join(""):'<div class="empty">No products found.</div>';
+}
+
+function showDetails(id){
+ const p=products.find(x=>x.id===id);
+ document.getElementById("detailsContent").innerHTML=`
+ <div style="display:flex;gap:30px;flex-wrap:wrap;align-items:center">
+ <img src="${p.image}" style="width:min(100%,350px);height:300px;object-fit:contain" alt="${p.name}">
+ <div style="flex:1;min-width:220px">
+ <h2>${p.name}</h2><p>${p.description}</p>
+ <div class="price">Rs. ${p.price.toLocaleString()}</div>
+ <p>Category: ${p.category}</p><p>⭐ 4.5 Customer Rating</p>
+ <br><button class="primary" onclick="addToCart(${p.id})">Add to Cart</button>
+ <button class="secondary" onclick="showPage('home')">Back to Products</button>
+ </div></div>`;
+ showPage("details");
+}
+
+function addToCart(id){
+ const found=cart.find(x=>x.id===id);
+ if(found)found.quantity++;
+ else cart.push({id,quantity:1});
+ saveData();updateCartCount();
+ alert("Product added to cart!");
+}
+
+function updateCartCount(){
+ document.getElementById("cartCount").textContent=cart.reduce((sum,x)=>sum+x.quantity,0);
+}
+
+function renderCart(){
+ const box=document.getElementById("cartItems");
+ if(!cart.length){box.innerHTML='<div class="empty">Your shopping cart is empty.</div>';document.getElementById("cartTotal").textContent="";return}
+ box.innerHTML=cart.map(item=>{
+  const p=products.find(x=>x.id===item.id);
+  if(!p)return "";
+  return `<div class="cart-row">
+  <img src="${p.image}" alt="${p.name}">
+  <div class="info"><b>${p.name}</b><p>Rs. ${p.price.toLocaleString()}</p></div>
+  <button onclick="changeQty(${p.id},-1)">−</button>
+  ${item.quantity}
+  <button onclick="changeQty(${p.id},1)">+</button>
+  <button onclick="removeItem(${p.id})">Remove</button>
+  </div>`;
+ }).join("");
+ document.getElementById("cartTotal").textContent="Total: Rs. "+getTotal().toLocaleString();
+}
+
+function changeQty(id,change){
+ const item=cart.find(x=>x.id===id);
+ if(item){item.quantity+=change;if(item.quantity<=0)cart=cart.filter(x=>x.id!==id)}
+ saveData();renderCart();updateCartCount();
+}
+function removeItem(id){
+ cart=cart.filter(x=>x.id!==id);saveData();renderCart();updateCartCount();
+}
+function getTotal(){
+ return cart.reduce((sum,item)=>{
+  const p=products.find(x=>x.id===item.id);
+  return sum+(p?p.price*item.quantity:0);
+ },0);
+}
+function updateCheckout(){
+ document.getElementById("checkoutTotal").textContent="Order Total: Rs. "+getTotal().toLocaleString();
+}
+
+function placeOrder(event){
+ event.preventDefault();
+ if(!cart.length){alert("Your cart is empty!");showPage("home");return}
+ const order={
+  number:"ORD"+Date.now(),
+  name:document.getElementById("customerName").value,
+  phone:document.getElementById("customerPhone").value,
+  address:document.getElementById("customerAddress").value,
+  items:cart.map(item=>({...item})),
+  total:getTotal(),
+  date:new Date().toLocaleDateString(),
+  status:"Pending"
+ };
+ orders.push(order);
+ saveData();
+ cart=[];saveData();updateCartCount();
+ document.getElementById("checkoutNotice").style.display="block";
+ document.getElementById("checkoutNotice").textContent="Your order has been placed successfully!";
+ event.target.reset();
+ updateCheckout();
+}
+
+function toggleAuth(){
+ registerMode=!registerMode;
+ document.getElementById("authHeading").textContent=registerMode?"Create Account":"Login";
+ document.getElementById("authName").style.display=registerMode?"block":"none";
+ document.getElementById("authName").required=registerMode;
+ document.getElementById("authButton").textContent=registerMode?"Register":"Login";
+ document.getElementById("authSwitchText").textContent=registerMode?"Already registered?":"New customer?";
+ document.getElementById("authSwitch").textContent=registerMode?"Login":"Create Account";
+}
+
+function authenticate(event){
+ event.preventDefault();
+ const email=document.getElementById("authEmail").value.toLowerCase();
+ const password=document.getElementById("authPassword").value;
+ let users=JSON.parse(localStorage.getItem("smartUsers")||"[]");
+ if(registerMode){
+  const name=document.getElementById("authName").value;
+  if(users.some(u=>u.email===email)){alert("Email already registered");return}
+  users.push({name,email,password});
+  localStorage.setItem("smartUsers",JSON.stringify(users));
+  alert("Registration successful! Please login.");
+  toggleAuth();
+ }else{
+  const user=users.find(u=>u.email===email&&u.password===password);
+  if(!user){alert("Incorrect email or password. Please register first.");return}
+  currentUser={name:user.name,email:user.email};
+  localStorage.setItem("smartUser",JSON.stringify(currentUser));
+  alert("Login successful!");
+  showPage("profile");
+ }
+}
+
+function renderProfile(){
+ document.getElementById("profileContent").innerHTML=currentUser?
+ `<h3>${currentUser.name}</h3><p>${currentUser.email}</p><br>`:
+ '<p>Please login to view your profile.</p>';
+}
+function renderOrders(){
+ document.getElementById("ordersContent").innerHTML=orders.length?
+ orders.map(o=>`<div style="padding:15px;border-bottom:1px solid #ddd">
+ <b>${o.number}</b><p>Date: ${o.date}</p><p>Total: Rs. ${o.total.toLocaleString()}</p><p>Status: ${o.status}</p>
+ </div>`).join(""):'<div class="empty">No orders yet.</div>';
+}
+function logout(){
+ currentUser=null;localStorage.removeItem("smartUser");showPage("home");
+}
+renderCategories();
+renderProducts();
+updateCartCount();
+</script>
 </body>
 </html>
