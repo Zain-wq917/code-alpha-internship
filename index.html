@@ -9,75 +9,78 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
-header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #ddd}
+header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #ddd}
 .top{background:#182b49;color:white;padding:9px 5%;font-size:13px;display:flex;justify-content:space-between}
-.nav{padding:16px 5%;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.logo{font-size:25px;font-weight:bold;color:#f57224}
+.nav{padding:15px 5%;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:bold;color:#f57224}
 .logo span{color:#182b49}
-.search{flex:1;display:flex;min-width:200px}
-.search input{width:100%;padding:13px;border:1px solid #ddd;border-radius:5px 0 0 5px;outline:none}
-.search button{background:#f57224;color:white;border:0;padding:0 22px;border-radius:0 5px 5px 0;cursor:pointer}
-.nav button{border:0;background:none;cursor:pointer;font-size:15px}
+.search{flex:1;display:flex;min-width:180px}
+.search input{width:100%;padding:12px;border:1px solid #ddd;border-radius:5px 0 0 5px}
+.search button{background:#f57224;color:white;border:0;padding:0 18px;cursor:pointer}
+.nav button{border:0;background:none;cursor:pointer;font-size:14px}
 .hero{margin:22px auto;width:90%;padding:45px 7%;background:linear-gradient(120deg,#182b49,#345b85);color:white;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .hero h1{font-size:36px;margin-bottom:12px}
 .hero p{line-height:1.7;color:#e4eaf3}
-.hero button{margin-top:18px;background:#f57224;color:white;border:0;padding:13px 25px;border-radius:5px;cursor:pointer;font-weight:bold}
-.hero-icon{font-size:90px}
-.section{width:90%;margin:30px auto}
+.hero button{margin-top:18px;background:#f57224;color:white;border:0;padding:13px 25px;border-radius:5px;cursor:pointer}
+.hero-icon{font-size:75px}
+.section,.page{width:90%;margin:30px auto}
 .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.section-title h2{font-size:23px}
-.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .category{background:white;border-radius:9px;padding:18px 8px;text-align:center;cursor:pointer;border:1px solid #eee}
-.category:hover,.category.active{border:1px solid #f57224;color:#f57224}
-.category .emoji{font-size:30px;margin-bottom:9px}
-.category p{font-size:14px}
+.category:hover,.category.active{border-color:#f57224;color:#f57224}
+.emoji{font-size:30px;margin-bottom:8px}
 .products{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.card{background:white;border-radius:9px;overflow:hidden;box-shadow:0 2px 7px #0000000c;transition:.2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 5px 15px #0002}
-.card img{width:100%;height:175px;object-fit:contain;background:#fff;padding:10px}
+.card{background:white;border-radius:9px;overflow:hidden;box-shadow:0 2px 7px #0000000c}
+.card img{width:100%;height:175px;object-fit:contain;background:white;padding:10px}
 .card-info{padding:13px}
-.card h3{font-size:14px;height:34px;overflow:hidden;line-height:1.3}
-.price{color:#f57224;font-size:19px;font-weight:bold;margin:10px 0}
+.card h3{font-size:14px;height:34px;overflow:hidden}
+.price{color:#f57224;font-size:18px;font-weight:bold;margin:10px 0}
 .old{color:#999;text-decoration:line-through;font-size:12px;margin-left:5px}
 .card small{color:#888}
 .actions{display:flex;gap:6px;margin-top:12px}
 .actions button{flex:1;padding:9px 4px;border:0;border-radius:4px;cursor:pointer;font-size:12px}
 .detail-btn{background:#eee}
-.add-btn{background:#f57224;color:white}
-.page{display:none;width:90%;margin:30px auto;min-height:350px}
+.add-btn,.primary{background:#f57224;color:white}
+.page{display:none;min-height:350px}
 .page.active{display:block}
 .panel{background:white;padding:25px;border-radius:10px}
 .panel h2{margin-bottom:20px}
-.cart-row{display:flex;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid #eee}
+.cart-row{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #eee;flex-wrap:wrap}
 .cart-row img{width:75px;height:75px;object-fit:contain}
-.cart-row .info{flex:1}
-.cart-row button{padding:7px 11px;border:0;border-radius:4px;cursor:pointer}
-.primary{background:#f57224;color:white;padding:12px 20px;border:0;border-radius:5px;cursor:pointer}
-.secondary{background:#eee;padding:10px 16px;border:0;border-radius:5px;cursor:pointer}
-input,select,textarea{font-family:inherit}
+.cart-row .info{flex:1;min-width:130px}
+.cart-row button,.secondary{padding:8px 12px;border:0;border-radius:4px;cursor:pointer}
+.primary{padding:12px 20px;border:0;border-radius:5px;cursor:pointer;margin:5px 3px}
+.secondary{background:#eee}
 .form{max-width:500px;margin:auto}
 .form input,.form textarea{display:block;width:100%;padding:13px;margin:12px 0;border:1px solid #ddd;border-radius:5px}
 .form button{width:100%;margin-top:10px}
 .total{font-size:21px;color:#f57224;font-weight:bold;margin:20px 0}
-.empty{text-align:center;padding:45px;color:#888}
+.empty{text-align:center;padding:40px;color:#888}
+.notice{padding:12px;background:#e8f8ed;color:#18753a;margin:12px 0;border-radius:5px;display:none}
 footer{background:#182b49;color:white;padding:35px 5%;margin-top:50px}
 footer p{color:#ccd5e2;margin-top:10px;line-height:1.7}
-footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.notice{padding:12px;background:#e8f8ed;color:#18753a;margin:12px 0;border-radius:5px;display:none}
 @media(max-width:1000px){.products{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){.products{grid-template-columns:repeat(2,1fr);gap:9px}.card img{height:135px}.hero{padding:30px 7%}.hero h1{font-size:26px}.hero-icon{font-size:48px}.nav{gap:12px}.categories{grid-template-columns:repeat(3,1fr)}.top{font-size:11px}.section,.page{width:94%}}
+@media(max-width:600px){
+.products{grid-template-columns:repeat(2,1fr);gap:9px}
+.card img{height:135px}
+.hero{padding:30px 7%}
+.hero h1{font-size:26px}
+.hero-icon{font-size:45px}
+.categories{grid-template-columns:repeat(3,1fr)}
+.section,.page{width:94%}
+.top{font-size:10px}
+}
 </style>
 </head>
 
 <body>
-
 <header>
  <div class="top">
   <span>Welcome to Code Alpha Smart Shopping</span>
   <span>Online Shopping | Great Deals</span>
  </div>
  <div class="nav">
-  <div class="logo">Smart<span>Shopping</span></div>
+  <div class="logo">Code <span>Alpha</span></div>
   <div class="search">
    <input id="searchInput" placeholder="Search products..." oninput="renderProducts()">
    <button onclick="renderProducts()">Search</button>
@@ -89,12 +92,10 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </header>
 
 <main id="homePage" class="page active">
-
  <section class="hero">
   <div>
    <h1>Smart Shopping Store</h1>
-   <p>Discover amazing products at great prices.<br>
-   Shop shoes, clothes, bags, watches and more.</p>
+   <p>Discover amazing products at great prices.<br>Shop shoes, clothes, bags, watches, jewelry and home products.</p>
    <button onclick="document.getElementById('productSection').scrollIntoView({behavior:'smooth'})">Shop Now</button>
   </div>
   <div class="hero-icon">🛍️</div>
@@ -144,7 +145,7 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section class="page" id="loginPage">
  <div class="panel form">
-  <h2 id="authHeading">Login / Register</h2>
+  <h2 id="authHeading">Login</h2>
   <div id="authNotice" class="notice"></div>
   <form onsubmit="authenticate(event)">
    <input id="authName" placeholder="Your Name" style="display:none">
@@ -176,65 +177,114 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </section>
 
 <footer>
- <div class="foot">
-  <div>
-   <h2>Code Alpha | Smart Shopping</h2>
-   <p>Your online shopping destination.<br>Quality products and convenient shopping.</p>
-  </div>
-  <div>
-   <h3>Customer Services</h3>
-   <p>Products<br>Shopping Cart<br>My Orders<br>Contact</p>
-  </div>
- </div>
- <p style="text-align:center;margin-top:25px">© 2026 Code Alpha Smart Shopping Store. All Rights Reserved.</p>
+ <h2>Code Alpha | Smart Shopping Store</h2>
+ <p>Your online shopping destination.<br>Quality products and convenient shopping.</p>
+ <p>© 2026 Code Alpha Smart Shopping Store. All Rights Reserved.</p>
 </footer>
 
 <script>
-// PRODUCT IMAGE COLLECTION: Product-only images
+// Product-only photos. No people, models or hands.
 const images = {
  Shoes:[
- "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",
- "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500",
- "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500",
- "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=500",
- "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=500"
+  "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",
+  "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500",
+  "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500",
+  "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=500",
+  "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=500"
  ],
  Clothes:[
- "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500",
- "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=500",
- "https://images.unsplash.com/photo-1627225924765-552d49cf47ad?w=500",
- "https://images.unsplash.com/photo-1603252110481-7ba873bf42ab?w=500",
- "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500"
+  "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500",
+  "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=500",
+  "https://images.unsplash.com/photo-1627225924765-552d49cf47ad?w=500",
+  "https://images.unsplash.com/photo-1603252110481-7ba873bf42ab?w=500",
+  "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500"
  ],
  Bags:[
- "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",
- "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500",
- "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500",
- "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500",
- "https://images.unsplash.com/photo-1564422170194-896b89110ef8?w=500"
+  "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",
+  "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500",
+  "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500",
+  "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500",
+  "https://images.unsplash.com/photo-1564422170194-896b89110ef8?w=500"
  ],
  Watches:[
- "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
- "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500",
- "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=500",
- "https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=500",
- "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500"
+  "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
+  "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500",
+  "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=500",
+  "https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=500"
  ],
  Jewelry:[
- "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=500",
- "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=500",
- "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500",
- "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500",
- "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500"
+  "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=500",
+  "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=500",
+  "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500",
+  "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500"
  ],
  Home:[
- "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500",
- "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500",
- "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=500",
- "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500",
- "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500"
+  "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500",
+  "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500",
+  "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=500",
+  "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500",
+  "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500"
  ]
 };
+
+// Exactly 50 products with fixed prices in Pakistani Rupees.
+const productData = [
+["Sport Sneakers","Shoes",2500,3200],
+["Classic Running Shoes","Shoes",3000,3800],
+["Casual White Shoes","Shoes",2200,2900],
+["Everyday Trainers","Shoes",2800,3500],
+["Comfort Sports Shoes","Shoes",3500,4200],
+["Street Style Sneakers","Shoes",3200,3900],
+["Black Walking Shoes","Shoes",2400,3000],
+["Lightweight Trainers","Shoes",2700,3400],
+["Classic Canvas Shoes","Shoes",1800,2300],
+["Premium Casual Shoes","Shoes",4000,4800],
+
+["Cotton T-Shirt","Clothes",1200,1600],
+["Classic Shirt","Clothes",1800,2300],
+["Casual Hoodie","Clothes",2800,3500],
+["Summer Top","Clothes",1000,1400],
+["Denim Jacket","Clothes",3500,4200],
+["Formal Shirt","Clothes",2200,2800],
+["Cotton Sweatshirt","Clothes",2000,2600],
+["Winter Sweater","Clothes",2500,3200],
+["Casual Trousers","Clothes",2100,2700],
+["Classic Polo Shirt","Clothes",1500,1900],
+
+["Travel Backpack","Bags",2500,3200],
+["Classic Handbag","Bags",3000,3800],
+["Everyday Shoulder Bag","Bags",2200,2900],
+["Mini Crossbody Bag","Bags",1800,2400],
+["Laptop Backpack","Bags",3500,4300],
+["Shopping Tote Bag","Bags",1500,2000],
+["Classic Purse","Bags",1200,1600],
+["Travel Duffle Bag","Bags",4000,4800],
+["Fashion Handbag","Bags",3200,3900],
+["Casual Backpack","Bags",2800,3500],
+
+["Classic Wrist Watch","Watches",3000,3800],
+["Silver Dial Watch","Watches",2500,3200],
+["Modern Black Watch","Watches",3500,4300],
+["Minimalist Watch","Watches",2200,2800],
+["Sports Watch","Watches",4000,4800],
+["Elegant Metal Watch","Watches",4500,5200],
+["Classic Leather Watch","Watches",2800,3500],
+["Digital Wrist Watch","Watches",1800,2400],
+
+["Classic Necklace","Jewelry",1500,2000],
+["Elegant Bracelet","Jewelry",1200,1600],
+["Fashion Earrings","Jewelry",800,1100],
+["Silver Pendant","Jewelry",1000,1400],
+["Pearl Necklace","Jewelry",2000,2600],
+["Classic Ring","Jewelry",700,1000],
+["Elegant Jewelry Set","Jewelry",2500,3200],
+
+["Modern Sofa","Home",6000,7500],
+["Decorative Cushion","Home",1000,1400],
+["Table Lamp","Home",2200,2800],
+["Decorative Vase","Home",1800,2400],
+["Kitchen Storage Set","Home",2500,3200]
+];
 
 const categories = [
  {name:"All",icon:"🛍️"},
@@ -246,29 +296,18 @@ const categories = [
  {name:"Home",icon:"🏠"}
 ];
 
-const productNames = {
- Shoes:["Sport Sneakers","Classic Running Shoes","Casual White Shoes","Everyday Trainers","Comfort Sports Shoes","Street Style Sneakers","Black Walking Shoes","Lightweight Trainers","Classic Canvas Shoes","Premium Casual Shoes"],
- Clothes:["Cotton T-Shirt","Classic Shirt","Casual Hoodie","Summer Top","Denim Jacket","Formal Shirt","Cotton Sweatshirt","Winter Sweater","Casual Trousers","Classic Polo Shirt"],
- Bags:["Travel Backpack","Classic Handbag","Everyday Shoulder Bag","Mini Crossbody Bag","Laptop Backpack","Shopping Tote Bag","Classic Purse","Travel Duffle Bag","Fashion Handbag","Casual Backpack"],
- Watches:["Classic Wrist Watch","Silver Dial Watch","Modern Black Watch","Minimalist Watch","Sports Watch","Elegant Metal Watch","Classic Leather Watch","Digital Wrist Watch","Premium Dial Watch","Everyday Watch"],
- Jewelry:["Classic Necklace","Elegant Bracelet","Fashion Earrings","Silver Pendant","Pearl Necklace","Classic Ring","Gold Tone Bracelet","Simple Pendant","Fashion Ring","Elegant Jewelry Set"],
- Home:["Modern Sofa","Decorative Cushion","Table Lamp","Home Storage Basket","Wall Decor","Coffee Table","Decorative Vase","Bedside Organizer","Kitchen Storage Set","Home Accent"]
-};
-
-let products=[];
-let id=1;
-Object.keys(productNames).forEach(category=>{
- productNames[category].forEach((name,index)=>{
-  products.push({
-   id:id++,
-   name:name,
-   category:category,
-   price:Math.floor(700+Math.random()*5300),
-   oldPrice:Math.floor(6500+Math.random()*2500),
-   image:images[category][index%5],
-   description:name+" - A quality product from our Smart Shopping collection."
-  });
- });
+const products = productData.map((item,index)=>{
+ const category=item[1];
+ const categoryIndex=productData.slice(0,index).filter(p=>p[1]===category).length;
+ return {
+  id:index+1,
+  name:item[0],
+  category:category,
+  price:item[2],
+  oldPrice:item[3],
+  image:images[category][categoryIndex % images[category].length],
+  description:item[0]+" is a quality "+category.toLowerCase()+" product from Code Alpha Smart Shopping Store."
+ };
 });
 
 let cart=JSON.parse(localStorage.getItem("smartCart")||"[]");
@@ -295,9 +334,9 @@ function showPage(name){
 
 function renderCategories(){
  document.getElementById("categories").innerHTML=categories.map(c=>`
- <div class="category ${selectedCategory===c.name?'active':''}" onclick="selectCategory('${c.name}')">
- <div class="emoji">${c.icon}</div><p>${c.name}</p>
- </div>`).join("");
+  <div class="category ${selectedCategory===c.name?'active':''}" onclick="selectCategory('${c.name}')">
+   <div class="emoji">${c.icon}</div><p>${c.name}</p>
+  </div>`).join("");
 }
 
 function selectCategory(name){
@@ -310,37 +349,38 @@ function selectCategory(name){
 function renderProducts(){
  const query=document.getElementById("searchInput").value.toLowerCase();
  const list=products.filter(p=>
- (selectedCategory==="All"||p.category===selectedCategory)&&
- (p.name.toLowerCase().includes(query)||p.category.toLowerCase().includes(query))
+  (selectedCategory==="All"||p.category===selectedCategory)&&
+  (p.name.toLowerCase().includes(query)||p.category.toLowerCase().includes(query))
  );
  document.getElementById("productHeading").textContent=selectedCategory==="All"?"All Products":selectedCategory;
  document.getElementById("products").innerHTML=list.length?list.map(p=>`
- <div class="card">
- <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/400x300?text=Product'">
- <div class="card-info">
- <h3>${p.name}</h3>
- <div class="price">Rs. ${p.price.toLocaleString()} <span class="old">Rs. ${p.oldPrice.toLocaleString()}</span></div>
- <small>⭐ 4.5 | ${p.category}</small>
- <div class="actions">
- <button class="detail-btn" onclick="showDetails(${p.id})">Details</button>
- <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
- </div>
- </div>
- </div>`).join(""):'<div class="empty">No products found.</div>';
+  <div class="card">
+   <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/400x300?text=Product'">
+   <div class="card-info">
+    <h3>${p.name}</h3>
+    <div class="price">Rs. ${p.price.toLocaleString()} <span class="old">Rs. ${p.oldPrice.toLocaleString()}</span></div>
+    <small>⭐ 4.5 | ${p.category}</small>
+    <div class="actions">
+     <button class="detail-btn" onclick="showDetails(${p.id})">Details</button>
+     <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+    </div>
+   </div>
+  </div>`).join(""):'<div class="empty">No products found.</div>';
 }
 
 function showDetails(id){
  const p=products.find(x=>x.id===id);
  document.getElementById("detailsContent").innerHTML=`
- <div style="display:flex;gap:30px;flex-wrap:wrap;align-items:center">
- <img src="${p.image}" style="width:min(100%,350px);height:300px;object-fit:contain" alt="${p.name}">
- <div style="flex:1;min-width:220px">
- <h2>${p.name}</h2><p>${p.description}</p>
- <div class="price">Rs. ${p.price.toLocaleString()}</div>
- <p>Category: ${p.category}</p><p>⭐ 4.5 Customer Rating</p>
- <br><button class="primary" onclick="addToCart(${p.id})">Add to Cart</button>
- <button class="secondary" onclick="showPage('home')">Back to Products</button>
- </div></div>`;
+  <div style="display:flex;gap:30px;flex-wrap:wrap;align-items:center">
+   <img src="${p.image}" style="width:min(100%,350px);height:300px;object-fit:contain" alt="${p.name}">
+   <div style="flex:1;min-width:220px">
+    <h2>${p.name}</h2><p>${p.description}</p>
+    <div class="price">Rs. ${p.price.toLocaleString()}</div>
+    <p>Category: ${p.category}</p><p>⭐ 4.5 Customer Rating</p><br>
+    <button class="primary" onclick="addToCart(${p.id})">Add to Cart</button>
+    <button class="secondary" onclick="showPage('home')">Back to Products</button>
+   </div>
+  </div>`;
  showPage("details");
 }
 
@@ -348,7 +388,8 @@ function addToCart(id){
  const found=cart.find(x=>x.id===id);
  if(found)found.quantity++;
  else cart.push({id,quantity:1});
- saveData();updateCartCount();
+ saveData();
+ updateCartCount();
  alert("Product added to cart!");
 }
 
@@ -358,17 +399,21 @@ function updateCartCount(){
 
 function renderCart(){
  const box=document.getElementById("cartItems");
- if(!cart.length){box.innerHTML='<div class="empty">Your shopping cart is empty.</div>';document.getElementById("cartTotal").textContent="";return}
+ if(!cart.length){
+  box.innerHTML='<div class="empty">Your shopping cart is empty.</div>';
+  document.getElementById("cartTotal").textContent="";
+  return;
+ }
  box.innerHTML=cart.map(item=>{
   const p=products.find(x=>x.id===item.id);
   if(!p)return "";
   return `<div class="cart-row">
-  <img src="${p.image}" alt="${p.name}">
-  <div class="info"><b>${p.name}</b><p>Rs. ${p.price.toLocaleString()}</p></div>
-  <button onclick="changeQty(${p.id},-1)">−</button>
-  ${item.quantity}
-  <button onclick="changeQty(${p.id},1)">+</button>
-  <button onclick="removeItem(${p.id})">Remove</button>
+   <img src="${p.image}" alt="${p.name}">
+   <div class="info"><b>${p.name}</b><p>Rs. ${p.price.toLocaleString()}</p></div>
+   <button onclick="changeQty(${p.id},-1)">−</button>
+   ${item.quantity}
+   <button onclick="changeQty(${p.id},1)">+</button>
+   <button onclick="removeItem(${p.id})">Remove</button>
   </div>`;
  }).join("");
  document.getElementById("cartTotal").textContent="Total: Rs. "+getTotal().toLocaleString();
@@ -379,15 +424,19 @@ function changeQty(id,change){
  if(item){item.quantity+=change;if(item.quantity<=0)cart=cart.filter(x=>x.id!==id)}
  saveData();renderCart();updateCartCount();
 }
+
 function removeItem(id){
- cart=cart.filter(x=>x.id!==id);saveData();renderCart();updateCartCount();
+ cart=cart.filter(x=>x.id!==id);
+ saveData();renderCart();updateCartCount();
 }
+
 function getTotal(){
  return cart.reduce((sum,item)=>{
   const p=products.find(x=>x.id===item.id);
   return sum+(p?p.price*item.quantity:0);
  },0);
 }
+
 function updateCheckout(){
  document.getElementById("checkoutTotal").textContent="Order Total: Rs. "+getTotal().toLocaleString();
 }
@@ -407,7 +456,9 @@ function placeOrder(event){
  };
  orders.push(order);
  saveData();
- cart=[];saveData();updateCartCount();
+ cart=[];
+ saveData();
+ updateCartCount();
  document.getElementById("checkoutNotice").style.display="block";
  document.getElementById("checkoutNotice").textContent="Your order has been placed successfully!";
  event.target.reset();
@@ -448,18 +499,24 @@ function authenticate(event){
 
 function renderProfile(){
  document.getElementById("profileContent").innerHTML=currentUser?
- `<h3>${currentUser.name}</h3><p>${currentUser.email}</p><br>`:
- '<p>Please login to view your profile.</p>';
+  `<h3>${currentUser.name}</h3><p>${currentUser.email}</p><br>`:
+  '<p>Please login to view your profile.</p>';
 }
+
 function renderOrders(){
  document.getElementById("ordersContent").innerHTML=orders.length?
- orders.map(o=>`<div style="padding:15px;border-bottom:1px solid #ddd">
- <b>${o.number}</b><p>Date: ${o.date}</p><p>Total: Rs. ${o.total.toLocaleString()}</p><p>Status: ${o.status}</p>
- </div>`).join(""):'<div class="empty">No orders yet.</div>';
+  orders.map(o=>`<div style="padding:15px;border-bottom:1px solid #ddd">
+   <b>${o.number}</b><p>Date: ${o.date}</p>
+   <p>Total: Rs. ${o.total.toLocaleString()}</p><p>Status: ${o.status}</p>
+  </div>`).join(""):'<div class="empty">No orders yet.</div>';
 }
+
 function logout(){
- currentUser=null;localStorage.removeItem("smartUser");showPage("home");
+ currentUser=null;
+ localStorage.removeItem("smartUser");
+ showPage("home");
 }
+
 renderCategories();
 renderProducts();
 updateCartCount();
